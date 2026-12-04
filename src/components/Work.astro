@@ -1,0 +1,183 @@
+---
+import { Image } from "astro:assets";
+import type { Lang } from "../i18n/ui";
+
+import tizgosh from "../assets/work/tizgosh.jpg";
+import medicid from "../assets/work/medicid.jpg";
+import greenClinic from "../assets/work/green-clinic.jpg";
+import retinaClinic from "../assets/work/retina-clinic.jpg";
+import smilePlus from "../assets/work/smile-plus.jpg";
+import rastinCore from "../assets/work/rastin-core.jpg";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+/* ---- Case studies. Add a new one by copying a block. -------------
+   `colors` and `fonts` are the client's brand spec, not this site's
+   palette — they are printed verbatim, always LTR.
+------------------------------------------------------------------- */
+const projects = [
+  {
+    name: "TIZGOSH | VOICE AI",
+    image: tizgosh,
+    sector: { fa: "شرکت هوش صوتی", en: "Voice intelligence company" },
+    scope: {
+      fa: ["لوگو", "ست اداری", "کی‌ویژوال"],
+      en: ["Logo", "Stationery", "Key visual"],
+    },
+    colors: ["#14213d", "#fcc419"],
+    fonts: ["Vazir · Regular", "Vazir · Bold"],
+  },
+  {
+    name: "MEDICID",
+    image: medicid,
+    sector: { fa: "اپلیکیشن سلامت دیجیتال", en: "Digital health application" },
+    scope: {
+      fa: ["لوگو", "رابط کاربری اپ", "کی‌ویژوال"],
+      en: ["Logo", "App UI", "Key visual"],
+    },
+    colors: ["#0077dc", "#0ae7be"],
+    fonts: ["IRANYekanFN · Regular", "IRANYekanFN · ExtraBold"],
+  },
+  {
+    name: "Smile Plus Clinic",
+    image: smilePlus,
+    sector: { fa: "کلینیک دندان‌پزشکی — امارات", en: "Dental clinic — UAE" },
+    scope: {
+      fa: ["لوگو", "ست اداری", "ساینیج داخلی"],
+      en: ["Logo", "Stationery", "Interior signage"],
+    },
+    colors: ["#1b49b5", "#464646"],
+    fonts: ["Diodrum Arabic · Medium", "Diodrum Arabic · Bold"],
+  },
+  {
+    name: "Retina Clinic",
+    image: retinaClinic,
+    sector: { fa: "کلینیک تخصصی چشم", en: "Ophthalmology clinic" },
+    scope: {
+      fa: ["لوگو", "ساینیج", "رابط کاربری اپ"],
+      en: ["Logo", "Signage", "App UI"],
+    },
+    colors: ["#0bc4bf", "#320057"],
+    fonts: ["IRANSans · Regular", "IRANSans · Bold"],
+  },
+  {
+    name: "Green Clinic",
+    image: greenClinic,
+    sector: {
+      fa: "کلینیک و محصولات دامپزشکی",
+      en: "Veterinary clinic & pet products",
+    },
+    scope: {
+      fa: ["لوگو", "بسته‌بندی", "محصول"],
+      en: ["Logo", "Packaging", "Product"],
+    },
+    // Sampled from the artwork itself — the hex labels printed on the
+    // original card belong to Retina Clinic.
+    colors: ["#4d5347", "#afb0ab"],
+    fonts: ["Kalameh · Light", "Kalameh · ExtraBold"],
+  },
+  {
+    name: "Rastin Core",
+    image: rastinCore,
+    sector: { fa: "مرکز مشاوره", en: "Counseling centre" },
+    scope: {
+      fa: ["لوگو", "ست اداری", "ساینیج"],
+      en: ["Logo", "Stationery", "Signage"],
+    },
+    colors: ["#5e8271", "#2b5136"],
+    fonts: ["Kahroba · M-SC", "Kahroba · B-SC"],
+  },
+] as const;
+
+const copy = {
+  fa: {
+    heading: "نمونه‌کارها",
+    lead: "هویت بصری کامل، از لوگو تا بسته‌بندی و رابط کاربری.",
+    openHint: "برای دیدن اندازهٔ کامل کلیک کنید",
+  },
+  en: {
+    heading: "Selected Work",
+    lead: "Complete visual identities — from logotype to packaging and UI.",
+    openHint: "Click to view full size",
+  },
+} as const;
+
+const c = copy[lang];
+---
+
+<section id="work" class="container-page scroll-mt-24 py-20">
+  <div class="rule-fade mb-20"></div>
+
+  <h2 class="text-h2 font-bold text-ink">{c.heading}</h2>
+  <p class="text-lead mt-4 max-w-xl text-muted">{c.lead}</p>
+
+  <div class="mt-14 grid gap-x-10 gap-y-16 lg:grid-cols-2">
+    {
+      projects.map((p) => (
+        <article>
+          <a
+            href={p.image.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={c.openHint}
+            class="group block overflow-hidden rounded-2xl border border-line bg-mist"
+          >
+            <Image
+              src={p.image}
+              alt={`${p.name} — ${p.sector[lang]}`}
+              widths={[520, 780, 1040]}
+              sizes="(min-width: 1024px) 32rem, 100vw"
+              loading="lazy"
+              class="w-full transition duration-500 group-hover:scale-[1.02]"
+            />
+          </a>
+
+          <div class="mt-6">
+            <h3 class="text-h3 font-en font-bold text-ink" dir="ltr">
+              {p.name}
+            </h3>
+            <p class="text-small mt-1 text-muted">{p.sector[lang]}</p>
+
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {p.scope[lang].map((s) => (
+                <li class="text-small rounded-full border border-line px-3 py-1 text-muted">
+                  {s}
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-6 grid gap-5 border-t border-line pt-5 sm:grid-cols-2">
+              {/* Client palette */}
+              <div class="flex gap-3">
+                {p.colors.map((hex) => (
+                  <div class="flex-1">
+                    <div
+                      class="h-9 rounded-lg border border-line"
+                      style={`background-color:${hex}`}
+                    />
+                    <p class="text-small font-en mt-2 text-muted" dir="ltr">
+                      {hex}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Client typefaces */}
+              <div class="space-y-1">
+                {p.fonts.map((f) => (
+                  <p class="text-small font-en text-muted" dir="ltr">
+                    {f}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,198 @@
+---
+import { site, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+/* ---- Copy lives here. ------------------------------------------- */
+const content = {
+  fa: {
+    heading: "بیایید حرف بزنیم",
+    lead: "برای سفارش پروژه، همکاری یا یک مشورت کوتاه.",
+    emailLabel: "ایمیل · سریع‌ترین راه",
+    instagram: { label: "اینستاگرام", note: "نمونه‌کار و نکته‌های طراحی" },
+    website: { label: "وب‌سایت استودیو", note: "معرفی کامل خدمات" },
+    archive: { label: "آرشیو نمونه‌کارها", note: "پوشهٔ کامل پروژه‌ها" },
+    copy: "کپی",
+    copied: "کپی شد",
+  },
+  en: {
+    heading: "Let's talk",
+    lead: "For a project, a collaboration, or a short consultation.",
+    emailLabel: "Email · the fastest route",
+    instagram: { label: "Instagram", note: "Work and design notes" },
+    website: { label: "Studio website", note: "Full list of services" },
+    archive: { label: "Portfolio archive", note: "The complete project folder" },
+    copy: "Copy",
+    copied: "Copied",
+  },
+} as const;
+
+const c = content[lang];
+
+/* Neutral line icons for anything without an official mark. */
+const icons = {
+  globe:
+    "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M3.2 12h17.6 M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18",
+  folder:
+    "M3 7a2 2 0 0 1 2-2h3.6l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
+};
+
+const channels = [
+  {
+    // Instagram's own white monochrome glyph, from their brand
+    // resources — published for exactly this use, on dark. Not
+    // recoloured, because the brand guidelines do not allow it.
+    img: "/icons/instagram.svg",
+    label: c.instagram.label,
+    note: c.instagram.note,
+    value: site.instagramHandle,
+    href: site.instagram,
+  },
+  {
+    path: icons.globe,
+    label: c.website.label,
+    note: c.website.note,
+    value: site.websiteLabel,
+    href: site.website,
+  },
+  {
+    path: icons.folder,
+    label: c.archive.label,
+    note: c.archive.note,
+    value: "Google Drive",
+    href: site.portfolio,
+  },
+];
+---
+
+<!--
+  Dark, like the institutional section — the two bookend the page.
+  Contrast on #11113b: paper 17.4:1, soft 5.3:1.
+-->
+<section id="contact" class="scroll-mt-24 bg-ink py-24 text-paper">
+  <div class="container-page grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+    <!-- Invitation -->
+    <div>
+      <h2 class="text-h2 font-bold text-balance">{c.heading}</h2>
+      <p class="text-lead mt-4 max-w-sm text-pretty text-soft">{c.lead}</p>
+    </div>
+
+    <!-- Channels -->
+    <div>
+      <p class="text-small font-semibold tracking-widest text-soft uppercase">
+        {c.emailLabel}
+      </p>
+
+      <div class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a
+          href={`mailto:${site.email}`}
+          dir="ltr"
+          class="font-en text-xl font-bold break-all underline decoration-paper/25 decoration-2 underline-offset-[6px] transition hover:decoration-soft sm:text-2xl"
+        >
+          {site.email}
+        </a>
+
+        <button
+          type="button"
+          id="copy-email"
+          data-email={site.email}
+          data-copy={c.copy}
+          data-copied={c.copied}
+          class="shrink-0 rounded-full border border-paper/25 px-4 py-1.5 text-sm font-medium transition hover:border-soft hover:text-soft"
+        >
+          {c.copy}
+        </button>
+      </div>
+
+      <div class="mt-10 divide-y divide-paper/15 border-y border-paper/15">
+        {
+          channels.map((ch) => (
+            <a
+              href={ch.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center gap-4 py-4 transition hover:text-soft"
+            >
+              <span class="grid size-10 shrink-0 place-items-center rounded-full border border-paper/20 text-soft transition group-hover:border-soft">
+                {ch.img ? (
+                  <img src={ch.img} alt="" width="20" height="20" class="size-5" />
+                ) : (
+                  <svg
+                    class="size-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d={ch.path} />
+                  </svg>
+                )}
+              </span>
+
+              <div class="min-w-0 flex-1">
+                <p class="font-semibold">{ch.label}</p>
+                <p class="text-small text-paper/60">{ch.note}</p>
+              </div>
+
+              <span
+                dir="ltr"
+                class="font-en text-small hidden shrink-0 text-paper/60 sm:block"
+              >
+                {ch.value}
+              </span>
+
+              <svg
+                class="size-4 shrink-0 text-soft rtl:rotate-180"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const button = document.getElementById(
+    "copy-email",
+  ) as HTMLButtonElement | null;
+
+  button?.addEventListener("click", async () => {
+    const address = button.dataset.email ?? "";
+    try {
+      await navigator.clipboard.writeText(address);
+    } catch {
+      // Clipboard API needs a secure context; fall back to selection.
+      const field = document.createElement("textarea");
+      field.value = address;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      document.execCommand("copy");
+      field.remove();
+    }
+
+    button.textContent = button.dataset.copied ?? "";
+    setTimeout(() => {
+      button.textContent = button.dataset.copy ?? "";
+    }, 1800);
+  });
+</script>

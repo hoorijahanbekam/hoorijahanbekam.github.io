@@ -1,0 +1,27 @@
+---
+/**
+ * The brand mark. Served from /public/logo-mark.svg so the 34 KB of
+ * hand-drawn path data is fetched and cached once, instead of being
+ * inlined into every page twice (header + footer).
+ *
+ * Because it is an <img>, the mark keeps its own navy (#11113b) and
+ * does not inherit text colour — which is correct: a brand mark should
+ * not recolour on hover.
+ */
+
+interface Props {
+  /** Tailwind sizing classes. The mark is square. */
+  class?: string;
+}
+
+const { class: className = "h-9 w-9" } = Astro.props;
+---
+
+<img
+  src="/logo-mark.svg"
+  alt=""
+  width="322"
+  height="322"
+  decoding="async"
+  class={className}
+/>

@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import Hero from "../../components/Hero.astro";
+import About from "../../components/About.astro";
+import Services from "../../components/Services.astro";
+import Work from "../../components/Work.astro";
+import Institutional from "../../components/Institutional.astro";
+import Clients from "../../components/Clients.astro";
+import Contact from "../../components/Contact.astro";
+import { site } from "../../i18n/ui";
+
+const lang = "en" as const;
+---
+
+<Base title={`${site.nameEn} — ${site.studioEn}`} lang={lang}>
+  <Hero lang={lang} />
+  <About lang={lang} />
+  <Services lang={lang} />
+  <Work lang={lang} />
+  <Institutional lang={lang} />
+  <Clients lang={lang} />
+  <Contact lang={lang} />
+</Base>

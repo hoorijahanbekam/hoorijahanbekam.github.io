@@ -1,0 +1,145 @@
+---
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+/* ---- Copy lives here. --------------------------------------------
+   Ordered newest first. The Persian list uses the Persian calendar
+   throughout and the English list the Gregorian one — never mix the
+   two inside a single list.
+
+   Dark background on purpose: in a page that is otherwise light,
+   breaking the colour rhythm is what makes a section stop the eye.
+   Contrast on #11113b — paper 17.4:1, soft 5.3:1. Both clear AA.
+------------------------------------------------------------------- */
+const content = {
+  fa: {
+    heading: "پروژه‌های نهادی",
+    lead: "کنگره‌ها، دانشگاه‌ها و سازمان‌های وابسته به نهادهای عمومی.",
+    items: [
+      {
+        year: "۱۴۰۵",
+        title: "کارگاه طراحی پوستر — دانشگاه علوم پزشکی شیراز",
+        role: "مدرس",
+        note: "آموزش مبانی طراحی پوستر و ارتباط تصویری به شرکت‌کنندگان دانشگاهی.",
+        tags: ["دانشگاه علوم پزشکی شیراز", "تدریس"],
+      },
+      {
+        year: "۱۴۰۴",
+        title: "ششمین کنگرهٔ بین‌المللی سلامت همراه",
+        role: "مدیر طراحی گرافیک و رهبری استودیو کام",
+        note: "متریال بصری کنگره، بیلبوردهای تبلیغاتی، غرفه‌های کارگاهی و پکیج کامل طراحی مسابقهٔ ملی اپلیکیشن سلامت دیجیتال.",
+        tags: ["کنگرهٔ بین‌المللی", "مسابقهٔ ملی"],
+      },
+      {
+        year: "۱۴۰۲",
+        title: "پنجمین کنگرهٔ بین‌المللی سلامت همراه",
+        role: "طراح گرافیک و عضو کمیتهٔ اجرایی",
+        note: "کی‌ویژوال کنگره، پوستر، سیستم ساینیج و گرافیک صحنه.",
+        tags: ["کنگرهٔ بین‌المللی", "کمیتهٔ اجرایی"],
+      },
+      {
+        year: "۱۴۰۱",
+        title: "سمینار پلتفرم‌های دیجیتال — دانشگاه شیراز",
+        role: "هویت بصری و تبلیغات",
+        note: "پوستر تبلیغاتی و متریال هویت بصری سمینار.",
+        tags: ["دانشگاه شیراز"],
+      },
+      {
+        year: "۱۴۰۰",
+        title: "کایتکس و رویدادهای اکوسیستم استارتاپی — کیش",
+        role: "طراحی نمایشگاهی و چاپی",
+        note: "متریال نمایشگاهی و چاپی در همکاری با مجموعه‌ای از نهادهای ملی و دانشگاهی.",
+        tags: ["همراه اول", "حرکت اول", "دانشگاه شیراز", "شیراز هاب"],
+      },
+    ],
+  },
+  en: {
+    heading: "Institutional Projects",
+    lead: "Congresses, universities and publicly affiliated organisations.",
+    items: [
+      {
+        year: "2026",
+        title: "Poster Design Workshop — Shiraz University of Medical Sciences",
+        role: "Workshop instructor",
+        note: "Taught poster design and visual communication fundamentals to university participants.",
+        tags: ["Shiraz University of Medical Sciences", "Teaching"],
+      },
+      {
+        year: "2025",
+        title: "6th International Mobile Health Congress",
+        role: "Graphic Design Lead & Studio Kam leadership",
+        note: "Congress visual materials, promotional billboards, workshop stands, and the full design package for the National Digital Health Application Competition.",
+        tags: ["International congress", "National competition"],
+      },
+      {
+        year: "2023",
+        title: "5th International Mobile Health Congress",
+        role: "Graphic Designer & Executive Committee member",
+        note: "Congress key visual, posters, signage system and stage graphics.",
+        tags: ["International congress", "Executive committee"],
+      },
+      {
+        year: "2022",
+        title: "Digital Platforms Seminar — Shiraz University",
+        role: "Visual identity & promotion",
+        note: "Promotional poster and seminar visual identity materials.",
+        tags: ["Shiraz University"],
+      },
+      {
+        year: "2021",
+        title: "KITEX & startup ecosystem events — Kish Island",
+        role: "Exhibition & print design",
+        note: "Exhibition and print materials produced with a group of national and university bodies.",
+        tags: [
+          "Hamrah-e Aval",
+          "Harkat-e Aval",
+          "Shiraz University",
+          "Shiraz Hub",
+        ],
+      },
+    ],
+  },
+} as const;
+
+const c = content[lang];
+---
+
+<section id="institutional" class="mt-20 scroll-mt-24 bg-ink py-24 text-paper">
+  <div class="container-page">
+    <h2 class="text-h2 font-bold">{c.heading}</h2>
+    <p class="text-lead mt-4 max-w-xl text-soft">{c.lead}</p>
+
+    <ol class="mt-14 border-t border-paper/15">
+      {
+        c.items.map((item) => (
+          <li class="grid gap-3 border-b border-paper/15 py-8 sm:grid-cols-[6rem_1fr] sm:gap-10">
+            <p class="text-small font-en pt-1 text-soft" dir="ltr">
+              {item.year}
+            </p>
+
+            <div>
+              <h3 class="text-h3 font-bold text-balance">{item.title}</h3>
+              <p class="mt-2 text-sm font-medium text-soft">{item.role}</p>
+              <p class="text-small mt-3 max-w-2xl text-pretty text-paper/70">
+                {item.note}
+              </p>
+
+              <ul class="mt-4 flex flex-wrap gap-2">
+                {item.tags.map((tag) => (
+                  <li class="text-small rounded-full border border-paper/20 px-3 py-1 text-paper/80">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

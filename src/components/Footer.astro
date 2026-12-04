@@ -1,0 +1,37 @@
+---
+import Logo from "./Logo.astro";
+import { useTranslations, site, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const name = lang === "fa" ? site.nameFa : site.nameEn;
+const studio = lang === "fa" ? site.studioFa : site.studioEn;
+const year = new Date().getFullYear();
+---
+
+<!--
+  Deliberately thin. Every contact route now lives in the Contact
+  section above, so repeating them here would just be noise.
+-->
+<footer class="border-t border-line bg-mist/50">
+  <div
+    class="container-page flex flex-col items-center gap-6 py-10 sm:flex-row sm:justify-between"
+  >
+    <div class="flex items-center gap-3 text-ink">
+      <Logo class="h-8 w-8" />
+      <div>
+        <p class="text-sm font-bold tracking-tight">{studio}</p>
+        <p class="text-small text-muted">{t("footer.tagline")}</p>
+      </div>
+    </div>
+
+    <p class="text-small text-center text-muted sm:text-end">
+      © {year} {name} — {t("footer.rights")}
+    </p>
+  </div>
+</footer>

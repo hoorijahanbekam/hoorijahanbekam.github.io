@@ -1,0 +1,126 @@
+---
+import Logo from "./Logo.astro";
+import {
+  useTranslations,
+  navItems,
+  localizePath,
+  site,
+  type Lang,
+} from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const home = localizePath("/", lang);
+const other: Lang = lang === "fa" ? "en" : "fa";
+const otherHome = localizePath("/", other);
+const studio = lang === "fa" ? site.studioFa : site.studioEn;
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-line/70 bg-paper/80 backdrop-blur-md"
+>
+  <div class="container-page flex h-16 items-center justify-between gap-6">
+    <!-- Mark -->
+    <a
+      href={home}
+      class="flex shrink-0 items-center gap-2.5 text-ink transition hover:text-brand"
+      aria-label={studio}
+    >
+      <Logo class="h-7 w-auto" />
+      <span class="text-sm font-bold tracking-tight">{studio}</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden items-center gap-7 md:flex" aria-label={t("nav.menu")}>
+      {
+        navItems.map((item) => (
+          <a
+            href={item.hash}
+            class="text-sm text-muted transition hover:text-ink"
+          >
+            {t(item.key)}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <!-- Language toggle -->
+      <a
+        href={otherHome}
+        hreflang={other}
+        aria-label={t("lang.switchLabel")}
+        class="rounded-full border border-line px-3.5 py-1.5 text-xs font-medium text-muted transition hover:border-soft hover:text-brand"
+      >
+        {t("lang.switchTo")}
+      </a>
+
+      <!-- Mobile menu toggle -->
+      <button
+        type="button"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label={t("nav.menu")}
+        class="grid h-9 w-9 place-items-center rounded-full border border-line text-ink transition hover:border-soft md:hidden"
+      >
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M2 4.5h12M2 8h12M2 11.5h12"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile nav -->
+  <nav
+    id="mobile-nav"
+    hidden
+    aria-label={t("nav.menu")}
+    class="border-t border-line bg-paper md:hidden"
+  >
+    <div class="container-page flex flex-col py-2">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.hash}
+            class="border-b border-line/60 py-3 text-sm text-muted transition last:border-0 hover:text-ink"
+          >
+            {t(item.key)}
+          </a>
+        ))
+      }
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById("nav-toggle");
+  const menu = document.getElementById("mobile-nav");
+
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    menu?.toggleAttribute("hidden", open);
+  });
+
+  // Close after tapping a link
+  menu?.querySelectorAll("a").forEach((link) =>
+    link.addEventListener("click", () => {
+      toggle?.setAttribute("aria-expanded", "false");
+      menu.setAttribute("hidden", "");
+    }),
+  );
+</script>

@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@import "@fontsource-variable/vazirmatn";
+@import "@fontsource-variable/inter";
+
+@theme {
+  /* ---- Brand palette ---------------------------------------------
+     Anchored to #11113b — the exact navy of the Studio Kam mark.
+     Contrast on --color-paper:
+       ink   17.4:1   brand 9.1:1   muted 5.5:1   soft 3.3:1
+     `soft` clears AA for large text only — use it for borders,
+     gradients and hover states, never for small body copy.
+  ------------------------------------------------------------------ */
+  --color-ink: #11113b; /* the logo navy — headings, body, buttons */
+  --color-brand: #3c4278; /* primary accent, links, subheads */
+  --color-soft: #7e88c4; /* periwinkle — decorative only */
+  --color-muted: #61648a; /* secondary text */
+  --color-line: #dfe0ec; /* hairline borders */
+  --color-mist: #f0f1f7; /* cards, surfaces */
+  --color-paper: #fbfbfd; /* page background */
+
+  /* ---- Typefaces -------------------------------------------------- */
+  --font-fa: "Vazirmatn Variable", system-ui, sans-serif;
+  --font-en: "Inter Variable", system-ui, sans-serif;
+
+  /* ---- Type scale ------------------------------------------------- */
+  --text-display: 4.5rem;
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.03em;
+
+  --text-h1: 3rem;
+  --text-h1--line-height: 1.15;
+  --text-h1--letter-spacing: -0.02em;
+
+  --text-h2: 2rem;
+  --text-h2--line-height: 1.25;
+  --text-h2--letter-spacing: -0.015em;
+
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.4;
+
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.85;
+
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.6;
+}
+
+/* ---- Base ------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-fa);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Deliberately no overflow rule on <body>. Browsers propagate it
+     to the viewport and <body> then clips nothing, so it looks like
+     it works and does not. Anything that overflows sideways is
+     clipped by its own wrapper instead — see Hero.astro. */
+
+  html[lang="en"] body {
+    font-family: var(--font-en);
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  /* Respect the system setting for reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---- Utilities --------------------------------------------------- */
+@utility container-page {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/* A hairline that fades at both ends — used between sections */
+@utility rule-fade {
+  height: 1px;
+  background: linear-gradient(
+    to left,
+    transparent,
+    var(--color-line) 15%,
+    var(--color-line) 85%,
+    transparent
+  );
+}

@@ -1,0 +1,198 @@
+---
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+/* ---- Copy lives here. Order sets the 01–06 numbering. ----------- */
+const content = {
+  fa: {
+    heading: "خدمات",
+    lead: "شش حوزه‌ای که یک برند را از صفر تا حضور کامل می‌برند.",
+    toolsTitle: "ابزارها",
+    items: [
+      {
+        title: "هویت برند",
+        points: [
+          "سیستم هویت بصری",
+          "لوگوتایپ فارسی و انگلیسی",
+          "برندبوک و ست اداری",
+          "تایپوگرافی و موتیف بصری",
+        ],
+      },
+      {
+        title: "رویداد و نمایشگاه",
+        points: [
+          "کی‌ویژوال رویداد",
+          "گرافیک صحنه و محل برگزاری",
+          "متریال و استند نمایشگاهی",
+          "پوستر، بنر و ساینیج",
+        ],
+      },
+      {
+        title: "چاپ و بسته‌بندی",
+        points: [
+          "بسته‌بندی و لیبل محصول",
+          "بروشور و کاتالوگ",
+          "طراحی نشریه",
+          "متریال آمادهٔ چاپ",
+        ],
+      },
+      {
+        title: "وب و دیجیتال",
+        points: [
+          "طراحی سایت وردپرس",
+          "ساختار کاتالوگ دیجیتال",
+          "اسِت بصری رابط کاربری",
+          "تجربهٔ آنلاین هم‌راستا با برند",
+        ],
+      },
+      {
+        title: "موشن و رسانه",
+        points: [
+          "انیمیشن لوگو",
+          "تیزر تبلیغاتی",
+          "تایپوگرافی متحرک",
+          "محتوای بصری با کمک هوش مصنوعی",
+        ],
+      },
+      {
+        title: "شبکه‌های اجتماعی",
+        points: [
+          "سیستم بصری شبکه‌های اجتماعی",
+          "کروسل و اسِت کمپین",
+          "جهت‌دهی ویدئوی کوتاه",
+          "یکپارچگی میان پلتفرم‌ها",
+        ],
+      },
+    ],
+  },
+  en: {
+    heading: "Services",
+    lead: "Six areas that take a brand from nothing to a full presence.",
+    toolsTitle: "Tools",
+    items: [
+      {
+        title: "Brand Identity",
+        points: [
+          "Visual identity systems",
+          "Persian and English logotypes",
+          "Brand guidelines and stationery",
+          "Typography and visual motifs",
+        ],
+      },
+      {
+        title: "Events & Exhibitions",
+        points: [
+          "Event key visuals",
+          "Stage and venue graphics",
+          "Exhibition materials and stands",
+          "Posters, banners and signage",
+        ],
+      },
+      {
+        title: "Print & Packaging",
+        points: [
+          "Product packaging and labels",
+          "Brochures and catalogues",
+          "Editorial design",
+          "Print-ready communication materials",
+        ],
+      },
+      {
+        title: "Web & Digital",
+        points: [
+          "WordPress website design",
+          "Digital catalogue structure",
+          "UI visual assets",
+          "Brand-consistent online experiences",
+        ],
+      },
+      {
+        title: "Motion & Media",
+        points: [
+          "Logo animation",
+          "Promotional video teasers",
+          "Kinetic typography",
+          "AI-assisted visual content",
+        ],
+      },
+      {
+        title: "Social Media Design",
+        points: [
+          "Social media visual systems",
+          "Carousel and campaign assets",
+          "Short-form video direction",
+          "Cross-platform consistency",
+        ],
+      },
+    ],
+  },
+} as const;
+
+/* Product names stay in Latin in both languages — that is how they
+   are written on a designer's CV. */
+const tools = [
+  "Adobe Photoshop",
+  "Adobe Illustrator",
+  "Adobe InDesign",
+  "Adobe After Effects",
+  "Figma",
+  "WordPress",
+];
+
+const c = content[lang];
+
+/* 01, 02, 03 … in the digits of the active language */
+const num = (i: number) =>
+  (i + 1).toLocaleString(lang === "fa" ? "fa-IR" : "en-US", {
+    minimumIntegerDigits: 2,
+  });
+---
+
+<section id="services" class="container-page scroll-mt-24 py-20">
+  <div class="rule-fade mb-20"></div>
+
+  <h2 class="text-h2 font-bold text-ink">{c.heading}</h2>
+  <p class="text-lead mt-4 max-w-xl text-muted">{c.lead}</p>
+
+  <div class="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      c.items.map((item, i) => (
+        <article class="border-t border-line pt-6">
+          <p class="text-small font-en font-semibold text-soft" dir="ltr">
+            {num(i)}
+          </p>
+          <h3 class="text-h3 mt-3 font-bold text-ink">{item.title}</h3>
+          <ul class="mt-4 space-y-1.5">
+            {item.points.map((p) => (
+              <li class="text-small text-muted">{p}</li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+
+  <!-- Tools -->
+  <div class="mt-16 border-t border-line pt-8">
+    <h3 class="text-small font-semibold tracking-widest text-brand uppercase">
+      {c.toolsTitle}
+    </h3>
+    <ul class="mt-5 flex flex-wrap gap-2.5">
+      {
+        tools.map((tool) => (
+          <li
+            dir="ltr"
+            class="font-en rounded-full border border-line bg-mist/60 px-4 py-2 text-sm text-ink"
+          >
+            {tool}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

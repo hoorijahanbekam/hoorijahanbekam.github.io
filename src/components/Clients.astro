@@ -1,0 +1,102 @@
+---
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+/* ---- Copy lives here. --------------------------------------------
+   Brands that already appear as full case studies in Work are not
+   repeated here — this is the wider client list.
+------------------------------------------------------------------- */
+const content = {
+  fa: {
+    heading: "مشتری‌ها",
+    lead: "برندهایی که بیرون از نمونه‌کارهای بالا با آن‌ها کار کرده‌ام.",
+    moreLabel: "و همچنین",
+    clients: [
+      { name: "روغن زیتون ماروِل — ترکیه", scope: "بسته‌بندی و طراحی لیبل" },
+      {
+        name: "کلینیک دندان‌پزشکی سرو — تهران",
+        scope: "هویت و متریال شبکه‌های اجتماعی",
+      },
+      { name: "فراراب", scope: "کاتالوگ فارسی و عربی، متریال نمایشگاهی" },
+      { name: "خانهٔ هوشمند HBB", scope: "متریال برند و فناوری" },
+      {
+        name: "قهوهٔ تخصصی آرکو",
+        scope: "لوگو، بسته‌بندی و شبکه‌های اجتماعی",
+      },
+      { name: "گروه قطعات خودرو صالحی", scope: "طراحی وب‌سایت و کاتالوگ" },
+    ],
+    more: [
+      "کلینیک آگاه",
+      "نوین سلامت پارس",
+      "دکتر بهار",
+      "دکتر کریم دلاوری",
+      "داروخانهٔ دکتر کاویانی",
+    ],
+  },
+  en: {
+    heading: "Clients",
+    lead: "Brands I have worked with beyond the case studies above.",
+    moreLabel: "Also",
+    clients: [
+      { name: "Marvel Olive Oil — Turkey", scope: "Packaging and label design" },
+      {
+        name: "Sarv Dental Clinic — Tehran",
+        scope: "Identity and social media materials",
+      },
+      {
+        name: "Fararab",
+        scope: "Persian and Arabic catalogues, exhibition materials",
+      },
+      { name: "HBB Smart Home", scope: "Brand and technology materials" },
+      {
+        name: "Arco Specialty Coffee",
+        scope: "Logo, packaging and social media",
+      },
+      { name: "Salehi Auto Parts Group", scope: "Website and catalogue design" },
+    ],
+    more: [
+      "Aghah Clinic",
+      "Novin Salamat Pars",
+      "Dr. Bahar",
+      "Dr. Karim Delavari",
+      "Dr. Kaviani Pharmacy",
+    ],
+  },
+} as const;
+
+const c = content[lang];
+---
+
+<section id="clients" class="container-page scroll-mt-24 py-20">
+  <div class="rule-fade mb-20"></div>
+
+  <h2 class="text-h2 font-bold text-ink">{c.heading}</h2>
+  <p class="text-lead mt-4 max-w-xl text-muted">{c.lead}</p>
+
+  <ul class="mt-12 grid gap-x-12 border-t border-line sm:grid-cols-2">
+    {
+      c.clients.map((client) => (
+        <li class="border-b border-line py-5">
+          <p class="font-semibold text-ink">{client.name}</p>
+          <p class="text-small mt-1 text-muted">{client.scope}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
+    <span class="text-small text-muted">{c.moreLabel}</span>
+    {
+      c.more.map((name) => (
+        <span class="text-small rounded-full border border-line px-3 py-1 text-muted">
+          {name}
+        </span>
+      ))
+    }
+  </div>
+</section>

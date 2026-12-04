@@ -1,0 +1,207 @@
+---
+import Logo from "./Logo.astro";
+import { useTranslations, site, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+/* ---- Copy lives here. Edit the wording in this block. ---------- */
+const intro = {
+  fa: "هویت‌های بصری منسجم می‌سازم — از لوگو و سیستم رنگ تا بسته‌بندی، فضای نمایشگاهی و تجربهٔ دیجیتال. هر برند یک زبان دارد؛ کار من پیدا کردن و نوشتنِ آن زبان است.",
+  en: "I build coherent visual identities — from logotypes and colour systems to packaging, exhibition spaces and digital experiences. Every brand has a language; my work is finding it and writing it down.",
+} as const;
+
+const name = lang === "fa" ? site.nameFa : site.nameEn;
+---
+
+<!--
+  This wrapper is the whole point of the extra element: the splash is
+  drawn wider than the viewport, and without a clip here the document
+  becomes wider than the window. Every full-bleed section below is
+  only as wide as the *window*, so the page would scroll sideways and
+  leave a pale strip beside the dark sections.
+
+  The clip cannot live on <body>: browsers propagate overflow from
+  <body> up to the viewport, and in doing so <body> itself stops
+  clipping anything. On an ordinary div it just works. The splash has
+  already faded to nothing by the screen edge, so nothing visible is
+  lost.
+-->
+<div class="overflow-x-clip">
+  <section class="container-page pt-20 pb-24 sm:pt-24 sm:pb-32">
+    <div class="grid items-center gap-16 lg:grid-cols-[1.25fr_1fr]">
+      <!-- Text. Sits above the splash so the lines stay crisp. -->
+      <div class="hero-rise relative z-10">
+        <p class="text-small tracking-[0.2em] text-brand uppercase">
+          {lang === "fa" ? site.studioFa : site.studioEn}
+        </p>
+
+        <h1 class="text-display mt-6 font-black text-balance text-ink">
+          {name}
+        </h1>
+
+        <p class="text-h3 mt-4 font-medium text-brand">
+          {t("hero.role")}
+        </p>
+
+        <p class="text-lead mt-8 max-w-2xl text-pretty text-muted">
+          {intro[lang]}
+        </p>
+
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a
+            href="#work"
+            class="rounded-full bg-ink px-7 py-3 font-medium text-paper transition hover:bg-brand"
+          >
+            {t("hero.cta")}
+          </a>
+
+          <!-- Scrolls to the contact section rather than firing a
+               mailto:, which does nothing with no mail client. -->
+          <a
+            href="#contact"
+            class="rounded-full border border-line px-7 py-3 font-medium text-ink transition hover:border-soft hover:text-brand"
+          >
+            {t("hero.contact")}
+          </a>
+        </div>
+      </div>
+
+      <!-- Mark.
+           Decorative only — the real logo is in the header, so this
+           is hidden from assistive tech, and hidden below lg where
+           there is no empty column to fill.
+
+           The splash is built from this same mark: seven passes of
+           her own line work at different sizes and angles, masked so
+           it fades out instead of ending. The mark itself never
+           moves — a logo that drifts stops reading as a logo. -->
+      <div
+        class="hero-mark relative mx-auto hidden aspect-square w-full max-w-sm lg:block"
+        aria-hidden="true"
+      >
+        <!-- the splash, biggest and furthest back -->
+        <div
+          class="absolute -inset-[50%] translate-x-[10%] rtl:-translate-x-[10%]"
+        >
+          <img
+            src="/logo-texture.svg"
+            alt=""
+            class="hero-texture h-full w-full"
+          />
+        </div>
+
+        <!-- outer hairline ring -->
+        <div class="absolute inset-0 rounded-full border border-line"></div>
+
+        <!-- dashed ring, turning slowly the other way -->
+        <div
+          class="hero-ring absolute inset-[5%] rounded-full border border-dashed border-line"
+        >
+        </div>
+
+        <!-- filled disc, breathing -->
+        <div
+          class="hero-disc absolute inset-[12%] rounded-full bg-linear-to-br from-mist/70 to-paper/70"
+        >
+        </div>
+
+        <!-- the mark, still -->
+        <Logo class="absolute inset-[27%] h-auto w-auto object-contain" />
+
+        <!-- accent dot riding the outer ring -->
+        <div class="hero-orbit absolute inset-0">
+          <div
+            class="absolute top-0 left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-soft"
+          >
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes hero-fade {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes hero-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes hero-spin-reverse {
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+
+  @keyframes hero-breathe {
+    50% {
+      transform: scale(1.025);
+    }
+  }
+
+  .hero-rise {
+    animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-mark {
+    animation: hero-fade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  }
+
+  /* 90s is slow enough that it reads as drift, not motion. */
+  .hero-ring {
+    animation: hero-spin-reverse 90s linear infinite;
+  }
+
+  .hero-orbit {
+    animation: hero-spin 28s linear infinite;
+  }
+
+  .hero-disc {
+    animation: hero-breathe 7s ease-in-out infinite;
+  }
+
+  /* Slowest of the lot, and the other way, so the splash never
+     travels with the dashed ring. Lower the opacity to soften it. */
+  .hero-texture {
+    opacity: 1;
+    animation: hero-spin 200s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-rise,
+    .hero-mark,
+    .hero-ring,
+    .hero-orbit,
+    .hero-disc,
+    .hero-texture {
+      animation: none;
+    }
+  }
+</style>

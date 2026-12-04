@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Services from "../components/Services.astro";
+import Work from "../components/Work.astro";
+import Institutional from "../components/Institutional.astro";
+import Clients from "../components/Clients.astro";
+import Contact from "../components/Contact.astro";
+import { site } from "../i18n/ui";
+
+const lang = "fa" as const;
+---
+
+<!--
+  Section order is also a colour rhythm: the two dark blocks
+  (Institutional, Contact) are kept apart by Clients, so the end of
+  the page does not turn into one long dark slab.
+-->
+<Base title={`${site.nameFa} — ${site.studioFa}`} lang={lang}>
+  <Hero lang={lang} />
+  <About lang={lang} />
+  <Services lang={lang} />
+  <Work lang={lang} />
+  <Institutional lang={lang} />
+  <Clients lang={lang} />
+  <Contact lang={lang} />
+</Base>
