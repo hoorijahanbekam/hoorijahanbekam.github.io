@@ -53,7 +53,7 @@ export const ui = {
 
     "hero.role": "Visual Communication Designer & Creative Director",
     "hero.cta": "View work",
-    "hero.contact": "Get in touch",
+    "hero.contact": "Contact me",
 
     "footer.tagline": "Brand Identity · Branding · Web Design",
     "footer.rights": "All rights reserved.",
