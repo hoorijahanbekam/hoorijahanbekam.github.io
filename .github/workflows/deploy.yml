@@ -27,10 +27,29 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v4
 
-      - name: Install, build and upload the site
-        uses: withastro/action@v3
-        # Reads package.json, runs `npm ci && npm run build`,
-        # then uploads ./dist as the Pages artifact.
+      # Pinned on purpose. withastro/action installs Node 20 by
+      # default, which is older than this project needs — that is
+      # what made the first builds die within seconds. 24 matches
+      # the version the site is developed on.
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the site
+        run: npm run build
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the built site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
 
   deploy:
     name: Deploy
